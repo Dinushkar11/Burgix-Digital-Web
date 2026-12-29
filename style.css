@@ -1,0 +1,167 @@
+/* ===== COLOURS: change them here and the whole site updates ===== */
+:root {
+  --navy: #0c0a3a;
+  --purple: #8a0fd6;
+  --pink: #ff0a6c;
+  --orange: #ff9a1f;
+  --soft: #f7f5fc;
+  --gradient: linear-gradient(100deg, var(--purple), var(--pink) 65%, var(--orange));
+}
+
+/* ===== BASICS ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: Poppins, Arial, sans-serif; color: var(--navy); background: #fff; line-height: 1.7; }
+a { color: inherit; text-decoration: none; }
+h1, h2, .tagline { font-family: 'Playfair Display', Georgia, serif; }
+section { padding: 96px 8%; scroll-margin-top: 76px; }
+
+/* ===== TOP MENU ===== */
+header { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 8%; background: #fff; box-shadow: 0 2px 16px #0c0a3a18; }
+.brand img { display: block; width: 180px; }  /* logo size */
+nav { display: flex; gap: 32px; font-weight: 600; font-size: .95rem; }
+nav a { border-bottom: 2px solid transparent; }
+nav a:hover { border-color: var(--pink); }
+
+/* ===== MAIN BANNER ===== */
+.hero { display: flex; align-items: center; min-height: 86vh; color: #fff; background: linear-gradient(90deg, #0c0a3af2 0%, #0c0a3ab0 40%, #0c0a3a10 70%), url("images/hero.jpeg") 70% 40% / cover; }
+.hero-text { max-width: 600px; }
+.tagline { font-style: italic; font-size: 1.3rem; color: #ffc27a; }
+h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.15; margin: 12px 0 32px; }
+h1 em { display: block; color: #ff78ad; }
+
+/* ===== BUTTONS ===== */
+.button { display: inline-block; margin: 6px 10px 6px 0; padding: 14px 30px; border-radius: 8px; background: var(--gradient); color: #fff; font-weight: 600; transition: transform .2s, filter .2s; }
+.button:hover { transform: translateY(-3px); filter: brightness(1.1); }
+.outline { background: none; box-shadow: inset 0 0 0 2px #fff9; }
+
+/* ===== STRENGTHS STRIP ===== */
+.why { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 12px; padding: 24px 8%; background: var(--navy); color: #fff; font-weight: 600; border-top: 4px solid; border-image: var(--gradient) 1; }
+.why p::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 12px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 10px var(--orange); }
+
+/* ===== SERVICES ===== */
+#services {
+    background: var(--soft);
+    text-align: center;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.25;
+}
+
+.intro {
+    margin: 8px 0 48px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+    text-align: left;
+}
+
+article {
+    padding: 24px 18px;
+    background: #fff;
+    border-radius: 20px;
+    border-bottom: 5px solid var(--pink);
+    box-shadow: 0 8px 20px #6a0dad22;
+    transition: transform .25s, box-shadow .25s;
+}
+
+article:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px #8a0fd630;
+}
+
+article span {
+    font-size: 2.6rem;
+}
+
+article svg {
+    width: 56px;
+    height: 56px;
+    padding: 13px;
+    border-radius: 16px;
+    background: var(--gradient);
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+article h3 {
+    margin: 8px 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+}
+
+article p {
+    font-size: .9rem;
+    color: #4a4870;
+}
+
+/* ===== CONTACT (harbour photo behind) ===== */
+#contact { padding-block: 120px; text-align: center; color: #fff; background: linear-gradient(#0c0a3ab8, #0c0a3ae0), url("images/harbour.jpeg") center / cover; }
+#contact p { margin: 8px 0 24px; }
+
+/* ===== FOOTER AND WHATSAPP BUTTON ===== */
+footer { padding: 24px 24px 88px; text-align: center; font-size: .85rem; background: var(--navy); color: #fff; }
+.float { position: fixed; right: 16px; bottom: 16px; z-index: 20; padding: 12px 20px; border-radius: 40px; background: #0f7a41; color: #fff; font-weight: 600; box-shadow: 0 4px 14px #0004; }
+
+/* ===== PHONES ===== */
+@media (max-width: 760px) {
+  section { padding: 56px 20px; scroll-margin-top: 64px; }
+
+  /* menu stays on one line */
+  header { flex-wrap: nowrap; padding: 8px 16px; min-height: 64px; }
+  .brand img { width: clamp(112px, 34vw, 150px); }
+  nav { gap: clamp(12px, 4vw, 24px); font-size: clamp(.78rem, 3.4vw, .9rem); white-space: nowrap; }
+  nav a { padding: 10px 0; }
+
+  /* banner */
+  .hero { align-items: flex-end; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); padding-top: 180px; padding-bottom: 32px; background: linear-gradient(#0c0a3a20 0%, #0c0a3ac0 45%, #0c0a3af5), url("images/hero.jpeg") 64% top / cover; }
+  .hero-text { width: 100%; }
+  .tagline { font-size: 1.1rem; }
+  h1 { font-size: clamp(2rem, 9.5vw, 3rem); margin: 8px 0 24px; text-wrap: balance; }
+
+  /* full-width buttons, easy to tap */
+  .button { display: block; width: 100%; max-width: 360px; margin: 12px 0 0; padding: 14px 16px; text-align: center; }
+  #contact .button { margin-inline: auto; overflow-wrap: anywhere; }
+
+  /* strengths strip: dots line up */
+  .why { display: grid; justify-content: center; gap: 6px; padding: 20px; }
+
+  /* service cards: icon beside the text, so less scrolling */
+  .cards { grid-template-columns: 1fr; gap: 14px; max-width: 480px; }
+  article { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-content: start; padding: 18px 16px; border-radius: 16px; }
+  article span { grid-row: 1 / 3; font-size: 2.1rem; line-height: 1.3; }
+  article h3 { margin: 0 0 4px; align-self: center; }
+
+  #contact { padding-block: 72px; }
+  footer { padding-bottom: 24px; }
+
+  /* floating WhatsApp: only shown when it won't cover other buttons */
+  .float { right: 12px; bottom: 12px; padding: 10px 16px; font-size: .9rem; transition: opacity .2s, visibility .2s; }
+  .float.hide { opacity: 0; visibility: hidden; }
+}
+
+/* ===== PHONES HELD SIDEWAYS ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+  header { position: static; }
+  section { scroll-margin-top: 0; }
+  .hero { min-height: 100vh; min-height: 100svh; padding-block: 32px; align-items: center; background: linear-gradient(90deg, #0c0a3af2, #0c0a3ab0 50%, #0c0a3a20), url("images/hero.jpeg") 70% 30% / cover; }
+  h1 { font-size: 2.2rem; margin-bottom: 16px; }
+  .hero .button { display: inline-block; width: auto; margin: 6px 10px 6px 0; padding: 12px 24px; }
+}
+
+/* touch screens: stop cards and buttons staying "lifted" after a tap */
+@media (hover: none) {
+  article:hover, .button:hover { transform: none; }
+  article:hover { box-shadow: 0 8px 20px #6a0dad22; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
