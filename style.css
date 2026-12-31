@@ -24,8 +24,35 @@ nav a { border-bottom: 2px solid transparent; }
 nav a:hover { border-color: var(--pink); }
 
 /* ===== MAIN BANNER ===== */
-.hero { display: flex; align-items: center; min-height: 86vh; color: #fff; background: linear-gradient(90deg, #0c0a3af2 0%, #0c0a3ab0 40%, #0c0a3a10 70%), url("images/hero.jpeg") 70% 40% / cover; }
-.hero-text { max-width: 600px; }
+/* the banner fits the screen under the menu, and the whole photo shows inside it */
+.hero { display: flex; align-items: center; position: relative; isolation: isolate; overflow: hidden; height: min(100vh - 75px, 65.02vw); height: min(100svh - 75px, 65.02vw); padding-block: 0; color: #fff; background: var(--navy); --x: 1; --y: .5; --shade: linear-gradient(90deg, #0c0a3ae6 0%, #0c0a3a99 35%, #0c0a3a00 60%); }
+.hero-text { position: relative; max-width: 44%; }
+.hero .tagline { font-size: clamp(.9rem, min(1.4vw, 2.4vh), 1.5rem); }
+.hero h1 { font-size: clamp(1.4rem, min(3vw, 5.4vh), 3.8rem); margin: .2em 0 .5em; text-shadow: 0 2px 12px #0c0a3acc; }
+.hero .button { margin-block: 0; padding: .7em 1.4em; font-size: clamp(.8rem, min(1.1vw, 2vh), 1.1rem); }
+
+/* photo + lights scale together (like background-size: cover), so the dots stay on the tower */
+.scene { position: absolute; inset: 0; z-index: -1; container-type: size; }
+.scene::after { content: ""; position: absolute; inset: 0; background: var(--shade); }
+.art { --w: min(100cqw, 153.8cqh); -webkit-mask-image: linear-gradient(90deg, #0000, #000 14%); mask-image: linear-gradient(90deg, #0000, #000 14%); position: absolute; width: var(--w); height: calc(var(--w) * .6502); left: calc((100cqw - var(--w)) * var(--x)); top: calc((100cqh - var(--w) * .6502) * var(--y)); }
+.art img, .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ===== BLINKING LIGHTS (change the seconds to make them faster or slower) ===== */
+.art svg * { transform-box: fill-box; transform-origin: center; }
+.twinkle, .spark, .beacon { fill: url(#glow); }
+.twinkle { animation: blink 2.4s ease-in-out infinite; }
+.twinkle.gold { fill: url(#gold); }
+.spark { animation: blink 1.9s ease-in-out infinite; }
+.beacon { animation: blink 1.2s ease-in-out infinite; }
+.bloom { mix-blend-mode: screen; animation: breathe 3s ease-in-out infinite; }
+.ring { fill: none; stroke: #bfe8ff; stroke-width: 1.6; opacity: 0; animation: ripple 2.4s ease-out infinite; }
+.pulse { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 7 200; stroke-dashoffset: 7; filter: drop-shadow(0 0 4px #9fe8ff); animation: travel 2.7s linear infinite backwards; }
+.halo { fill: none; stroke: #fff; stroke-width: 2; opacity: 0; animation: halo 3.6s ease-out infinite; }
+@keyframes blink { 0%, 100% { opacity: .1; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes breathe { 0%, 100% { opacity: .15; transform: scale(.85); } 50% { opacity: .95; transform: scale(1.1); } }
+@keyframes ripple { 0% { opacity: .9; transform: scale(.15); } 100% { opacity: 0; transform: scale(1.3); } }
+@keyframes travel { to { stroke-dashoffset: -100; } }
+@keyframes halo { 0% { opacity: .9; transform: scale(1); } 45%, 100% { opacity: 0; transform: scale(1.6); } }
 .tagline { font-style: italic; font-size: 1.3rem; color: #ffc27a; }
 h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.15; margin: 12px 0 32px; }
 h1 em { display: block; color: #ff78ad; }
@@ -37,11 +64,14 @@ h1 em { display: block; color: #ff78ad; }
 
 /* ===== STRENGTHS STRIP ===== */
 .why { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 12px; padding: 24px 8%; background: var(--navy); color: #fff; font-weight: 600; border-top: 4px solid; border-image: var(--gradient) 1; }
-.why p::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 12px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 10px var(--orange); }
+.why p::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 12px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 10px var(--orange); animation: dot 1.6s ease-in-out infinite; }
+.why p:nth-child(2)::before { animation-delay: .4s; }
+.why p:nth-child(3)::before { animation-delay: .8s; }
+@keyframes dot { 0%, 100% { opacity: .25; box-shadow: 0 0 0 var(--orange); } 50% { opacity: 1; box-shadow: 0 0 14px 4px var(--orange); } }
 
 /* ===== SERVICES ===== */
 #services {
-    background: var(--soft);
+    background: var(--soft) url("images/services-bg.svg") center / cover;
     text-align: center;
 }
 
@@ -123,14 +153,16 @@ footer { padding: 24px 24px 88px; text-align: center; font-size: .85rem; backgro
   nav { gap: clamp(12px, 4vw, 24px); font-size: clamp(.78rem, 3.4vw, .9rem); white-space: nowrap; }
   nav a { padding: 10px 0; }
 
-  /* banner */
-  .hero { align-items: flex-end; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); padding-top: 180px; padding-bottom: 32px; background: linear-gradient(#0c0a3a20 0%, #0c0a3ac0 45%, #0c0a3af5), url("images/hero.jpeg") 64% top / cover; }
-  .hero-text { width: 100%; }
-  .tagline { font-size: 1.1rem; }
-  h1 { font-size: clamp(2rem, 9.5vw, 3rem); margin: 8px 0 24px; text-wrap: balance; }
+  /* banner: whole photo on top, text underneath */
+  .art { -webkit-mask-image: none; mask-image: none; }
+  .hero { display: block; height: auto; padding: 0; --shade: linear-gradient(#0c0a3a00 80%, var(--navy)); }
+  .scene { position: relative; aspect-ratio: 1152 / 749; z-index: 0; }
+  .hero-text { max-width: none; padding: 16px 20px 32px; }
+  .hero .tagline { font-size: 1.1rem; }
+  .hero h1 { font-size: clamp(2rem, 9.5vw, 3rem); margin: 8px 0 24px; text-wrap: balance; }
 
   /* full-width buttons, easy to tap */
-  .button { display: block; width: 100%; max-width: 360px; margin: 12px 0 0; padding: 14px 16px; text-align: center; }
+  .button, .hero .button { display: block; width: 100%; max-width: 360px; margin: 12px 0 0; padding: 14px 16px; font-size: 1rem; text-align: center; }
   #contact .button { margin-inline: auto; overflow-wrap: anywhere; }
 
   /* strengths strip: dots line up */
@@ -154,9 +186,6 @@ footer { padding: 24px 24px 88px; text-align: center; font-size: .85rem; backgro
 @media (max-height: 500px) and (orientation: landscape) {
   header { position: static; }
   section { scroll-margin-top: 0; }
-  .hero { min-height: 100vh; min-height: 100svh; padding-block: 32px; align-items: center; background: linear-gradient(90deg, #0c0a3af2, #0c0a3ab0 50%, #0c0a3a20), url("images/hero.jpeg") 70% 30% / cover; }
-  h1 { font-size: 2.2rem; margin-bottom: 16px; }
-  .hero .button { display: inline-block; width: auto; margin: 6px 10px 6px 0; padding: 12px 24px; }
 }
 
 /* touch screens: stop cards and buttons staying "lifted" after a tap */
@@ -164,4 +193,4 @@ footer { padding: 24px 24px 88px; text-align: center; font-size: .85rem; backgro
   article:hover, .button:hover { transform: none; }
   article:hover { box-shadow: 0 8px 20px #6a0dad22; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
